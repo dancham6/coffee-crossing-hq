@@ -11,10 +11,11 @@ The whole app is ONE static file set in this repo. There is no server, database,
 | Hosting | GitHub Pages, branch `main`, root folder | Yes | Turn on Pages in his own repo (step 3) |
 | Data (orders, audits, ideas, notes, role, store) | The browser's localStorage, key prefix `cc7_` (keys: db, cart, audits, ideas, meet, nt, mgrmsg, djx, role, store, view) | n/a | Nothing to migrate: it is per device and demo data. Real shared data needs a backend (see ROADMAP.md) |
 | Sign-in | Fake demo accounts in the `USERS` list inside `index.html` | n/a | Replace when real auth is built |
+| Order email address | `WAREHOUSE_EMAIL` = warehouse@coffeecrossing.com in `index.html` (about line 346): with no auto-send endpoint, orders and reorder alerts are emailed there through the user's mail app | Yes | Confirm the address is right and monitored |
 | Order auto-send | Optional webhook URL typed in the app's Settings panel (EmailJS, Formspree or Zapier). Empty today (the placeholder `formspree.io/f/xxxxxxx` is just an example) | Optional | Create his own free endpoint if wanted and paste it in Settings |
 | Staffing projection | Runs fully in the browser on Square transactions CSV exports the user uploads, and produces an hourly staffing workbook (.xlsx) | Yes, but no account link | Nothing: uses Square exports from Coffee Crossing's own Square account |
 | Public marketing site | www.coffeecrossing.com on Squarespace (owned by Coffee Crossing, not Brad) | No | Leave as is. The HQ tool is a separate app; a custom domain is optional (step 4) |
-| Email-in changes ("email Atlas") | Brad's Atlas server watches Brad's Gmail every 5 min for mail from danielc@, alanb@, jessf@coffeecrossing.com, has an AI agent edit `index.html`, publishes it with a token for the Borowski-OS account, then replies to the sender | **No. This is the only thing that depends on Atlas, Claude, Brad's server and Brad's accounts** | Replaced by Daniel's own Codex agent working in this repo (step 5). Alan and Jess then ask Daniel (or Daniel's agent) for changes instead of emailing Atlas |
+| Email-in changes ("email Atlas") | Brad's Atlas server watches Brad's Gmail every 5 min for mail from danielc@, alanb@, jessf@coffeecrossing.com, has an AI agent edit `index.html`, publishes it with a token for the Borowski-OS account, then replies to the sender (Brad copied, and pinged on his phone each time). The watcher switches itself off after 30 days: it is set to stop on 2026-12-18 unless Brad renews it, so Alan and Jess emailing Atlas will stop working then regardless | **No. This is the only thing that depends on Atlas, Claude, Brad's server and Brad's accounts** | Replaced by Daniel's own Codex agent working in this repo (step 5). Alan and Jess then ask Daniel (or Daniel's agent) for changes instead of emailing Atlas |
 | Secrets | None in this repo. Off-repo, on Brad's Atlas server only: a GitHub token for Borowski-OS (`GITHUB_TOKEN_BOROWSKI`), Brad's Gmail sign-in, Claude plan sign-in | No | None of these transfer. Daniel signs into his own GitHub and Codex. Nothing to copy |
 
 Also removed as a dependency: the page used to embed IBM Plex Sans; it now embeds Montserrat (brand rule) so it needs no outside font host.
@@ -30,7 +31,9 @@ Pick one (Brad does the first click, Daniel the rest):
   git remote set-url origin https://github.com/<daniel-or-org>/coffee-crossing-hq.git
   git push -u origin main
   ```
-  or use the Drive zip (it contains the same files, without git history).
+  or use the Drive zip (same files, without git history; Brad shares the link).
+
+After the move, replace `borowski-os.github.io/coffee-crossing-hq` with the new Pages URL in README.md and AGENTS.md, and keep the repo name stable from then on.
 
 ## 3. Turn on GitHub Pages
 In the new repo: Settings, Pages, Source "Deploy from a branch", branch `main`, folder `/ (root)`, Save. The site appears at `https://<owner>.github.io/coffee-crossing-hq/` in about a minute. Keep the `.nojekyll` file. Note: Pages on a PRIVATE repo needs a paid GitHub plan; a public repo is free (there are no secrets in it, only fake demo logins).

@@ -9,8 +9,8 @@ Ownership is moving from Brad Borowski (Borowski-OS) to Daniel: see TRANSFER.md.
 
 ## Structure
 ```
-index.html              The entire app: HTML + CSS + JS in one file (fonts embedded as base64 in the first <style>). ~2.5 MB.
-sw.js                   Service worker (network-first, offline fallback). Bump cache name `cchq-v1` when you add/rename cached files.
+index.html              The entire app: HTML + CSS + JS in one file (fonts embedded as base64 in the first <style>). ~2.0 MB.
+sw.js                   Service worker (network-first, offline fallback). Bump the cache name (currently `cchq-v2`) when you add/rename cached files.
 manifest.webmanifest    PWA manifest (name, icons, theme color #FFCD01).
 icon-*.png, apple-touch-icon.png   App icons.
 .nojekyll               Keeps GitHub Pages from processing files. Do not delete.
@@ -34,7 +34,7 @@ Demo logins (fake, safe to be public): manager@coffeecrossing.demo / store123, w
 1. Edit `index.html` directly (no build step, no framework, no dependencies). Keep it a single self-contained file that works from file:// and GitHub Pages.
 2. Run it locally: `node scripts/serve.mjs` (or `python3 -m http.server 8080`) and open http://localhost:8080. Use a private window or clear localStorage when testing first-run behavior.
 3. Never put real customer data, real passwords, API keys or tokens in the repo. The page is public.
-4. When you change cached files or the app shell, bump the cache name in `sw.js` (`cchq-v1` -> `cchq-v2`) so installed apps refresh.
+4. When you change cached files or the app shell, bump the cache name in `sw.js` (for example `cchq-v2` -> `cchq-v3`) so installed apps refresh.
 5. Keep changes small and tell the owner what changed in plain words.
 
 ## How to test
@@ -47,8 +47,11 @@ node scripts/check.mjs && git add -A && git commit -m "what changed" && git push
 ```
 It is live in about a minute at the URL above. To check: `curl -sI https://borowski-os.github.io/coffee-crossing-hq/ | head -1` should say 200, and view-source should contain your change. If it did not update, hard refresh (the service worker caches the page).
 
+## Where the live URL appears
+The live URL (`https://borowski-os.github.io/coffee-crossing-hq/`) is written in this file, README.md and scripts' docs. After the repo moves to a new owner (see TRANSFER.md) update those to the new Pages URL. Orders with no auto-send endpoint go by email to `WAREHOUSE_EMAIL` (warehouse@coffeecrossing.com, near line 346 of index.html); confirm that address is right.
+
 ## Never touch
-- `.nojekyll`, the repo name, or the Pages settings (the URL would break).
+- `.nojekyll`, the repo name, or the Pages settings (the URL would break), except as part of the move in TRANSFER.md.
 - The `USERS` demo accounts: do not replace them with real accounts or real passwords in this public repo. Real auth goes through the backend (see roadmap).
 - Anything that sends email/text/orders to real people while testing. Leave the auto-send endpoint blank when testing.
 - Do not rewrite git history or force-push.
