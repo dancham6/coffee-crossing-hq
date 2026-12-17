@@ -8,7 +8,7 @@ const r = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 let bad = 0;
 const ok = (c, m) => { console.log(`${c ? 'PASS' : 'FAIL'}  ${m}`); if (!c) bad++; };
 
-for (const f of ['index.html', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', '.nojekyll', 'AGENTS.md', 'README.md'])
+for (const f of ['index.html', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', '.nojekyll', 'AGENTS.md', 'README.md', 'TRANSFER.md'])
   ok(fs.existsSync(path.join(root, f)), `${f} exists`);
 
 let man; try { man = JSON.parse(r('manifest.webmanifest')); } catch { man = null; }
@@ -35,5 +35,6 @@ for (const f of ['sw.js', 'manifest.webmanifest', 'AGENTS.md', 'README.md', 'SET
 const demoOnly = [...stripped.matchAll(/pw:"([^"]+)"/g)].every((m) => ['store123', 'pick123', 'brew123'].includes(m[1]));
 ok(demoOnly, 'only the three demo passwords appear');
 
+ok(!/IBM Plex/.test(html) && /font-family:'Montserrat'/.test(html), 'Montserrat is the only font');
 console.log(bad ? `\n${bad} check(s) FAILED` : '\nAll checks passed');
 process.exit(bad ? 1 : 0);

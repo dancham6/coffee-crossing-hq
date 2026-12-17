@@ -5,7 +5,7 @@
 - [ ] Shared backend/database (orders visible across devices)
 - [ ] Real item catalog, stores, cutoffs from Alan and Jess
 - [ ] Auto-send each order to the warehouse
-- [ ] Move typography to Montserrat
+- [x] Typography is Montserrat
 
 ## Phase 2: Inventory
 - [ ] Warehouse stock counts and receiving

@@ -5,7 +5,7 @@ Instructions for Codex (ChatGPT) and any other coding agent. You need no other t
 ## What this is
 Coffee Crossing HQ is a single-page web app (PWA) for Coffee Crossing: store ordering, warehouse picking, and corporate reporting. It is a **demo/prototype** today: all data lives in the browser (localStorage, key prefix `cc7_`) and the sign-ins are fake demo accounts. Live site: https://borowski-os.github.io/coffee-crossing-hq/
 
-Owners: Brad Borowski (GitHub org Borowski-OS). Business contacts: Alan (alanb@coffeecrossing.com) and Jess (jessf@coffeecrossing.com). Daniel is the developer working with this repo.
+Ownership is moving from Brad Borowski (Borowski-OS) to Daniel: see TRANSFER.md. Business contacts: Alan (alanb@coffeecrossing.com) and Jess (jessf@coffeecrossing.com). Daniel is the developer working with this repo.
 
 ## Structure
 ```
@@ -16,7 +16,7 @@ icon-*.png, apple-touch-icon.png   App icons.
 .nojekyll               Keeps GitHub Pages from processing files. Do not delete.
 scripts/serve.mjs       Local server:  node scripts/serve.mjs  ->  http://localhost:8080
 scripts/check.mjs       Test:          node scripts/check.mjs  (must pass before every push)
-README.md, SETUP-CHECKLIST.md, ROADMAP.md   Human docs.
+README.md, SETUP-CHECKLIST.md, ROADMAP.md, TRANSFER.md   Human docs. TRANSFER.md lists every dependency and how to move to your own accounts.
 ```
 Inside `index.html` (search for these): `USERS` (demo logins), `ROLE_TABS` (which tabs each role sees), `SV="cc7_"` (storage prefix), `vLogin()`, `go(view)`, `save()` (writes DB to localStorage), Settings panel (optional auto-send endpoint for orders).
 
@@ -25,7 +25,7 @@ Roles: `store` (order, history, audit), `warehouse` (warehouse), `corporate` (or
 Demo logins (fake, safe to be public): manager@coffeecrossing.demo / store123, warehouse@coffeecrossing.demo / pick123, corporate@coffeecrossing.demo / brew123.
 
 ## Brand rules (apply to anything you design or restyle)
-- **Montserrat only** for all type. (Current page still embeds IBM Plex Sans from the first prototype: when you touch typography, move to Montserrat; do not add any other font.)
+- **Montserrat only** for all type. The page embeds Montserrat (latin, weights 400-700) as base64 in the first `<style>`. Do not add any other font.
 - Warm neutrals with **gold and bronze** accents. Current page palette uses Coffee Crossing yellow `#FFCD01`, cream `#f6f4ee`, charcoal `#292929`; keep that warm feel.
 - Logos are **solid black or solid white** only, never recolored, outlined or gradient.
 - Do not invent logos or copy. Ask Brad for assets.
